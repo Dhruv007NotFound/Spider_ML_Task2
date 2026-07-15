@@ -4,9 +4,9 @@ from langchain_core.documents import Document
 from langchain_text_splitters import MarkdownHeaderTextSplitter
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
-import time
 
-t0=time.time()
+
+
 DF = pandas.read_csv("C:\\Users\\Dhruv Mohan\\Desktop\\Spider_ML_Task2\\Applied_ML\\Data\\medquad.csv")
 
 Medquad = []
@@ -21,7 +21,6 @@ for id, row in DF.iterrows():
     Medquad.append(Doc)
 print(len(Medquad))
 
-
 def LoadData(path):
     docMD = pymupdf4llm.to_markdown(path)
     headers = [('#', 'Header1'),('##','Header2'),('###','Header3'),('####','Header4'),('#####','Header5')]
@@ -35,15 +34,12 @@ PDF3 = LoadData("C:\\Users\\Dhruv Mohan\\Desktop\\Spider_ML_Task2\\Applied_ML\\D
 
 All_Chunks = Medquad + PDF1 + PDF2 + PDF3
 
-print(time.time()-t0)
-
-t1=time.time()
 Embedder = HuggingFaceEmbeddings(model= 'all-MiniLM-L6-v2',
                                  encode_kwargs={'normalize_embeddings': True})
 
 VectorDB = Chroma.from_documents(documents = All_Chunks, embedding = Embedder,persist_directory = './Applied_ML/VecDB')
 
-print(time.time()-t1)
+
 
 
 
