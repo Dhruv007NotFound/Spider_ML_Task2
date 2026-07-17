@@ -7,7 +7,7 @@ from langchain_ollama import ChatOllama
  
 def ResponseGen(Q):
     Embedder = HuggingFaceEmbeddings(model='all-MiniLM-L6-v2',encode_kwargs={'normalize_embeddings': True})
-    VectorDB = Chroma(persist_directory='./Applied_ML/VecDB',embedding_function=Embedder)
+    VectorDB = Chroma(persist_directory='Applied_ML/VecDB',embedding_function=Embedder)
     Retriver = VectorDB.as_retriever(search_type='mmr',search_kwargs={"k":8,"fetch_k":15,"lambda_mult":0.5})
     cross_encoder = HuggingFaceCrossEncoder(model_name="cross-encoder/ms-marco-MiniLM-L-6-v2")
     RerankerMod = CrossEncoderReranker(model=cross_encoder,top_n=3)
@@ -52,8 +52,6 @@ def ResponseGen(Q):
     """
     R=LLM.invoke(Query)
     return R.content
-
-
 
 
 
